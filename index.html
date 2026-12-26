@@ -86,7 +86,8 @@
   .sec-label .txt { font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint); }
   .sec-label .rule { flex:1; height:1px; background:var(--line); }
 
-  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(820px,100%), 1fr)); gap:10px; margin-bottom:10px; }
+  /* 可用宽度 ≥1410px 起双列;max(…,50%) 把上限锁在两列,超宽屏也不会变三列 */
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, max(700px, calc(50% - 5px))), 1fr)); gap:10px; margin-bottom:10px; }
   .cardbox { container-type:inline-size; min-width:0; }
   .card { display:grid; grid-template-columns:1fr; gap:0; border:1px solid var(--line); background:var(--panel2); height:100%; }
   .left { padding:14px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:10px; }
