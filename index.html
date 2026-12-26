@@ -147,13 +147,14 @@
   .keys { display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; color:var(--faint); margin-top:4px; gap:6px; flex-wrap:wrap; }
   .keys .kg { color:var(--good); } .keys .ky { color:var(--warn); }
 
-  .right { padding:10px 14px 12px; min-width:0; }
+  .right { padding:10px 14px 12px; min-width:0; display:flex; flex-direction:column; }
   .ptabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px; }
   .ptab { font-family:var(--mono); font-size:11px; font-weight:700; padding:3px 9px; border:1px solid var(--line);
           background:var(--panel); color:var(--soft); cursor:pointer; border-radius:2px; }
   .ptab.on { color:var(--accentInk); border-color:var(--accent); background:var(--accBg); }
-  .chartwrap { position:relative; }
-  .chartwrap svg { display:block; width:100%; height:auto; }
+  /* 图占满卡片右栏剩余高度;svg 绝对定位不参与撑高,卡片高度只由左栏决定 */
+  .chartwrap { position:relative; flex:1 1 auto; min-height:170px; }
+  .chartwrap svg { position:absolute; inset:0; display:block; width:100%; height:100%; }
   .cstatus { font-family:var(--mono); font-size:11px; color:var(--faint); padding:28px 0; text-align:center; }
   .tip { position:absolute; pointer-events:none; display:none; background:var(--panel); border:1px solid var(--lineS);
          font-family:var(--mono); font-size:11px; padding:4px 8px; border-radius:2px; color:var(--ink); box-shadow:var(--shadow); white-space:nowrap; z-index:2; }
@@ -245,6 +246,7 @@ const CHART_RETRY_MS = [5000, 15000];
 const histCache = {}; // code|period -> {at, points}
 const curPeriod = {}; // code -> period
 const chartView = {}; // code -> {key, a, b, pan} 滚轮缩放窗口(a/b 为全量数据的小数索引)
+let chartResizeObs = null; // 图容器尺寸观察器(重渲染卡片时重建)
 const maCache = {}; // code -> {map: Map(t->ma200)} | {pending: Promise} 由 10A 日线滚动计算
 let INDI = {}; // code -> {high52w, ma200, rsi14, lastClose, asOf} 来自 /api/indicators,1h 级
 let SPREAD = {}; // pair -> {bps, closes:[{d,bps}]} 来自 /api/spread,5 分钟级
@@ -398,6 +400,16 @@ function build() {
       loadChart(tabs.dataset.ptabs, b.dataset.period);
     });
   });
+  // 容器尺寸变化(窗口缩放、单双列切换、左栏变高)时按新像素重画
+  chartResizeObs?.disconnect();
+  chartResizeObs = new ResizeObserver(entries => entries.forEach(en => {
+    const wrap = en.target, code = wrap.dataset.chartwrap, period = curPeriod[code];
+    const hit = histCache[code + "|" + period];
+    if (!hit || !wrap.querySelector("svg")) return;
+    const size = Math.max(240, Math.round(wrap.clientWidth)) + "x" + Math.max(120, Math.round(wrap.clientHeight));
+    if (wrap.dataset.size !== size) drawChart(code, period, hit.points);
+  }));
+  document.querySelectorAll("[data-chartwrap]").forEach(w => chartResizeObs.observe(w));
   wireDrag();
   wirePositions();
   renderPortfolio();
@@ -454,7 +466,10 @@ function drawChart(code, period, allPoints) {
   const ai = Math.floor(view.a), bi = Math.ceil(view.b);
   const zoomed = ai > 0 || bi < N - 1;
   const points = allPoints.slice(ai, bi + 1);
-  const W = 720, H = 168, padL = 8, padR = 62, padT = 12, padB = 20;
+  // 画布 = 容器实际像素:字号不随卡片宽度缩放,图形占满右栏
+  const W = Math.max(240, Math.round(wrap.clientWidth) || 720), H = Math.max(120, Math.round(wrap.clientHeight) || 168);
+  wrap.dataset.size = W + "x" + H;
+  const padL = 8, padR = 62, padT = 12, padB = 20;
   const xs = points.map(p => p.t), ys = points.map(p => p.c);
   let lo = Math.min(...ys), hi = Math.max(...ys);
   // 阈值线只在不压扁价格线时参与定标:纳入后价格振幅须仍占纵轴 ≥35%,否则改为边缘标注(↑/↓ 表示在图外)
