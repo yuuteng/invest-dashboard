@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-28",
   "note": "价位带来自 Obsidian 库内研究报告;null = 带未定,页面仅显示价格。earnings = 下次财报日(个股,过期页面变红提醒跑 /earnings-review,复检后更新为下一季日期)。分析 skill 更新此文件后 git push 即自动部署。",
   "instruments": [
     {
@@ -95,15 +95,15 @@
       "short": "DSY",
       "group": "stocks",
       "currency": "€",
-      "green": 19,
-      "strong": 16,
-      "yellow": 30,
+      "green": 19.5,
+      "strong": 16.5,
+      "yellow": 25,
       "axis": [
-        10,
-        36
+        12,
+        40
       ],
-      "watch": "Q3 +5%cc 达标、指引上调 · 盯 Q4 Medidata 转正、订阅回 +5%",
-      "report": "Dassault_Systemes_综合复检_20261113",
+      "watch": "仓位上限 3% · 2/3 看 Medidata 转正、2027 指引 · 2029 EPS 目标砍至 €1.80",
+      "report": "Dassault_Systemes_投资研究报告_20261228",
       "alert": null,
       "earnings": "2027-02-03"
     },
