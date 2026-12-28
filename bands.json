@@ -171,15 +171,15 @@
       "short": "TTE",
       "group": "stocks",
       "currency": "€",
-      "green": 68,
-      "strong": 55,
-      "yellow": 77,
+      "green": 62,
+      "strong": 50,
+      "yellow": 79,
       "axis": [
-        50,
-        90
+        40,
+        105
       ],
-      "watch": "等 <€68 · 布伦特 $96 含战争溢价 · 2/10 看 2027 回购",
-      "report": "TotalEnergies_3Q26复检_20261113",
+      "watch": "仓位上限 5% · 中枢 Brent $70 · 每 $10 买入价 ±€7.5 · 汇率 1.0677 · 2/10 看 2027 回购",
+      "report": "TotalEnergies投资研究报告_20261228",
       "alert": null,
       "earnings": "2027-02-10"
     },
