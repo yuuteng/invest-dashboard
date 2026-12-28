@@ -134,14 +134,14 @@
       "group": "stocks",
       "currency": "€",
       "green": 10,
-      "strong": 8,
-      "yellow": 13,
+      "strong": 6,
+      "yellow": 16.5,
       "axis": [
-        6,
-        22
+        4,
+        30
       ],
-      "watch": "FY26 全部达标、FCF 首次转正 · 评级 2.5 · 11/19 AI Summit",
-      "report": "OVHcloud_FY26复检_20261022",
+      "watch": "仓位上限 2% · 1/7 看 Q1 增速能否站稳 10% · 10/23 家族 €13.30 配售(旧离场信号) · 锁定期 4/20 到期",
+      "report": "OVHcloud投资研究报告_团队版_20261228",
       "alert": null,
       "earnings": "2027-01-07"
     },
