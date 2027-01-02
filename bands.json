@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "note": "价位带来自 Obsidian 库内研究报告;null = 带未定,页面仅显示价格。earnings = 下次财报日(个股,过期页面变红提醒跑 /earnings-review,复检后更新为下一季日期)。分析 skill 更新此文件后 git push 即自动部署。",
   "instruments": [
     {
@@ -50,17 +50,17 @@
       "short": "ISP",
       "group": "stocks",
       "currency": "€",
-      "green": 5.5,
+      "green": 5.0,
       "strong": 4.4,
-      "yellow": 6.8,
+      "yellow": 6.7,
       "axis": [
-        3.5,
+        2.5,
         8.5
       ],
-      "watch": "银行税信号③形式触发,暂不减仓 · MPS 换股 11/24–1/22 · 预算法年底定稿",
-      "report": "Intesa_Sanpaolo_3Q26复检_20261113",
+      "watch": "暂定带 · 1/22 MPS 要约结果后重算 · 仓位上限 5% · 2/8 全年业绩",
+      "report": "Intesa_Sanpaolo投资研究报告_20270102",
       "alert": null,
-      "earnings": "2027-02-02",
+      "earnings": "2027-02-08",
       "spread": {
         "pair": "BTP-Bund"
       }
